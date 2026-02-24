@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}All Events{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <h2>All Events</h2>
+  </div>
+
+  <div class="grid">
+    {% for event in events %}
+      <div class="card">
+        <div class="poster">
+          {% if event.poster %}
+            <img src="{{ event.poster.url }}" alt="{{ event.title }}">
+          {% else %}
+            <div class="no-poster">No Poster</div>
+          {% endif %}
+        </div>
+
+        <div class="card-body">
+          <h3 class="card-title">{{ event.title }}</h3>
+          <p class="meta">
+            <strong>Date:</strong> {{ event.event_date }}<br>
+            <strong>Location:</strong> {{ event.location }}
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="{% url 'event_detail' event.pk %}">View</a>
+            <a class="btn warning" href="{% url 'event_update' event.pk %}">Edit</a>
+            <a class="btn danger" href="{% url 'event_delete' event.pk %}">Delete</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No events available.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

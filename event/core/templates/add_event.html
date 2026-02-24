@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Add Event{% endblock %}
+
+{% block content %}
+  <div class="card form-card">
+    <h2>Add New Event</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn" href="{% url 'event_list' %}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

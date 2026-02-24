@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Event{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+    <h2>Edit Event</h2>
+
+    {% if event.poster %}
+        <p><strong>Current Poster:</strong></p>
+        <img src="{{ event.poster.url }}" width="250" style="margin-bottom:15px; border-radius:10px;">
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div style="margin-top:15px;">
+            <button type="submit" class="btn warning">Update</button>
+            <a href="{% url 'event_list' %}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
